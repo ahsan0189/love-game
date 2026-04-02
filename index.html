@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Game ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: white;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    margin-top: 60px;
+    backdrop-filter: blur(15px);
+    background: rgba(0,0,0,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    display: inline-block;
+    position: relative;
+}
+
+/* Image */
+img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    margin-bottom: 15px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.6);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.yes { background: #00ff9d; }
+.no { background: red; position: absolute; }
+
+.heart {
+    position: fixed;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+.confetti {
+    position: fixed;
+    font-size: 20px;
+    animation: fall 2s linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="screen1">
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <h1>Farnaz Shaikh ❤️</h1>
+    <h2>Do you love me? 😘</h2>
+    <button class="yes" onclick="yesClick()">Yes 😍</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 😒</button>
+</div>
+
+<div class="container" id="screen2" style="display:none;"><h1>I knew it 😎❤️</h1><button onclick="next(3)">Next</button></div>
+<div class="container" id="screen3" style="display:none;"><h1>You are mine now 😏</h1><button onclick="next(4)">Next</button></div>
+<div class="container" id="screen4" style="display:none;"><h1>Forever together 💖</h1><button onclick="next(5)">Next</button></div>
+<div class="container" id="screen5" style="display:none;"><h1>No escape 😈</h1><button onclick="next(6)">Next</button></div>
+
+<div class="container" id="screen6" style="display:none;"><h1>Wait... are you sure? 😳</h1><button onclick="next(7)">Yes I'm sure 😏</button></div>
+<div class="container" id="screen7" style="display:none;"><h1>Think again 🤔</h1><button onclick="next(8)">Still yes 😍</button></div>
+<div class="container" id="screen8" style="display:none;"><h1>No turning back now 😈</h1><button onclick="next(9)">Continue</button></div>
+<div class="container" id="screen9" style="display:none;"><h1>System locking your answer... 🔒</h1><button onclick="next(10)">Proceed</button></div>
+<div class="container" id="screen10" style="display:none;"><h1>Too late now 😂</h1><button onclick="next(11)">Next</button></div>
+
+<div class="container" id="screen11" style="display:none;">
+    <img src="farnaz.jpg">
+    <h1 id="typing"></h1>
+</div>
+
+<script>
+
+function moveNo() {
+    let btn = document.getElementById("noBtn");
+    btn.style.left = Math.random()*200 + "px";
+    btn.style.top = Math.random()*200 + "px";
+}
+
+function yesClick() {
+    confetti();
+    fireworks();
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "block";
+}
+
+function next(n) {
+    for (let i = 1; i <= 11; i++) {
+        let el = document.getElementById("screen" + i);
+        if(el) el.style.display="none";
+    }
+    document.getElementById("screen" + n).style.display="block";
+    if(n===11){ startTyping(); }
+}
+
+function startTyping(){
+    let text = "Farnaz I love you ❤️";
+    let i=0;
+    function type(){
+        if(i<text.length){
+            document.getElementById("typing").innerHTML+=text.charAt(i);
+            i++;
+            setTimeout(type,100);
+        }
+    }
+    type();
+}
+
+function confetti(){
+    let emojis=["🎉","💖","✨"];
+    for(let i=0;i<100;i++){
+        let el=document.createElement("div");
+        el.className="confetti";
+        el.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left=Math.random()*100+"vw";
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),2000);
+    }
+}
+
+function fireworks(){
+    for(let i=0;i<50;i++){
+        let el=document.createElement("div");
+        el.className="confetti";
+        el.innerHTML="🎆";
+        el.style.left=Math.random()*100+"vw";
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),2000);
+    }
+}
+
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},300);
+
+</script>
+
+</body>
+</html>
