@@ -152,9 +152,10 @@ function startTyping(){
             i++;
             setTimeout(type,100);
         } else {
+            // 👇 5 SECOND DELAY
             setTimeout(()=>{
                 document.getElementById("april").style.display="block";
-            },1000);
+            },5000);
         }
     }
     type();
